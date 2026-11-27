@@ -149,4 +149,4 @@ through the separate repository:
     2-Tier-RBAC-ChatBot-GitOps
 
 The application repository and existing Enterprise-RBAC
-repositories remain independent.
+repositories remain independent.# Pre-commit Gitleaks validation
