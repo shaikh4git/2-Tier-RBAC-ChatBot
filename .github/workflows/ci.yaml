@@ -580,20 +580,22 @@ jobs:
           git -C gitops config user.email \
             "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # if [ "$BACKEND_CHANGED" = "true" ]; then
-          #   git -C gitops add app/backend/deployment.yaml
-          # fi
+          if [ "$BACKEND_CHANGED" = "true" ]; then
+            git -C gitops add app/backend/deployment.yaml
+          fi
 
-          # if [ "$FRONTEND_CHANGED" = "true" ]; then
-          #   git -C gitops add app/frontend/deployment.yaml
-          # fi
+          if [ "$FRONTEND_CHANGED" = "true" ]; then
+            git -C gitops add app/frontend/deployment.yaml
+          fi
 
-          # if git -C gitops diff --cached --quiet; then
-          #   echo "No GitOps image changes to commit."
-          #   exit 0
-          # fi
+          if git -C gitops diff --cached --quiet; then
+            echo "No GitOps image changes to commit."
+            exit 0
+          fi
 
           git -C gitops commit \
             -m "ci: update chatbot images to ${IMAGE_TAG}"
+          git -C gitops pull --rebase origin main      # avoids a rejected push if main moved
+          git -C gitops push origin HEAD:main
 
           git -C gitops push origin HEAD:main
